@@ -10,7 +10,7 @@ export function ResourceCard({ item }: { item: ResourceListItem }) {
   const hiddenTagCount = Math.max(0, item.tags.length - visibleTags.length);
 
   return (
-    <article className="panel h-full p-5 transition hover:border-teal-200 hover:shadow-[0_16px_36px_rgba(17,33,45,0.1)]">
+    <article className="panel flex h-full flex-col p-5 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-[0_16px_36px_rgba(17,33,45,0.1)]">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap gap-2 text-xs uppercase tracking-[0.18em] text-slate-500">
@@ -51,6 +51,14 @@ export function ResourceCard({ item }: { item: ResourceListItem }) {
       <div className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 text-sm text-slate-500">
         <span>Mention count: <strong className="font-medium text-slate-700">{item.mention_count ?? "N/A"}</strong></span>
         <span>Rank: <strong className="font-medium text-slate-700">{item.mention_rank ?? "N/A"}</strong></span>
+      </div>
+      <div className="mt-auto flex flex-wrap gap-3 pt-5">
+        <Link href={`/resources/${item.id}`} className="button-primary min-h-10">
+          View details <span aria-hidden="true" className="ml-2">-&gt;</span>
+        </Link>
+        <a href={item.resource_url} target="_blank" rel="noreferrer" className="button-secondary">
+          Open resource
+        </a>
       </div>
     </article>
   );

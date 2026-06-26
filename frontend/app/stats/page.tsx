@@ -31,7 +31,7 @@ export default async function StatsPage() {
               {categories.items.map((item) => (
                 <div key={item.value} className="space-y-2">
                   <div className="flex justify-between text-sm text-slate-700">
-                    <span className="capitalize">{item.value.replaceAll("_", " ")}</span>
+                    <span className="capitalize">{item.value.split("_").join(" ")}</span>
                     <span>{item.count}</span>
                   </div>
                   <div className="h-2 rounded-full bg-slate-100">
